@@ -1,6 +1,5 @@
 """Background scoring for already-rendered RGB images."""
 
-import cv2
 from PyQt6.QtCore import QThread, pyqtSignal
 
 from .metrics import BASE, EXTRA, ExtraMetrics, basic_scores
@@ -23,7 +22,7 @@ class EvalWorker(QThread):
             self.progress.emit(index * 100 // len(self.images), f"Scoring {name}…")
             try:
                 scores[name] = basic_scores(rgb)
-            except (ValueError, ArithmeticError, RuntimeError, cv2.error) as exc:
+            except (ValueError, ArithmeticError, RuntimeError) as exc:
                 warnings.append(f"{name} skipped ({type(exc).__name__}). Check image content.")
         metrics = BASE
         if self.include_extra and scores:

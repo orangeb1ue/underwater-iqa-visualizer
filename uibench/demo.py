@@ -9,9 +9,12 @@ PHOTO = Path(__file__).resolve().parents[1] / "docs" / "images" / "reef.png"
 
 
 def demo_images():
-    """Apply each adjustment independently to the same RGB photograph."""
     with Image.open(PHOTO) as source:
-        original = source.convert("RGB")
+        return variants(source.convert("RGB"))
+
+
+def variants(original):
+    """Apply each adjustment independently to the same RGB photograph."""
     return {
         "Original": np.array(original),
         "Contrast ×1.35": np.array(ImageEnhance.Contrast(original).enhance(1.35)),

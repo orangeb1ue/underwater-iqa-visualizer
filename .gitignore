@@ -45,3 +45,6 @@ checkpoints/
 !docs/images/comparison.png
 !docs/images/metrics.png
 !docs/images/reef.png
+!docs/images/agreement.png
+!experiments/sources.csv
+!experiments/scores.csv

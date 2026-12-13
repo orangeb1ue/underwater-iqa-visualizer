@@ -41,7 +41,7 @@ class MetricsTest(unittest.TestCase):
 
     def test_minimum_block(self):
         with self.assertRaises(ValueError):
-            basic_scores(np.zeros((9, 10, 3), dtype=np.uint8))
+            basic_scores(np.zeros((7, 8, 3), dtype=np.uint8))
 
 
 class ViewerTest(unittest.TestCase):
@@ -131,7 +131,7 @@ class ViewerTest(unittest.TestCase):
     def test_failed_image_keeps_valid_rows(self):
         w = self.window
         rgb = demo_images()["Original"][:50, :50]
-        w.set_images({"Original": rgb, "Blank": np.zeros_like(rgb)})
+        w.set_images({"Original": rgb, "Too small": rgb[:7, :7]})
         w.evaluate.click()
         self.finish()
         self.warning.assert_called_once()

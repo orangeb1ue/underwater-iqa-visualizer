@@ -12,8 +12,8 @@ EXTRA = ("NIQE", "MUSIQ", "URanker")
 
 
 def basic_scores(rgb):
-    if min(rgb.shape[:2]) < 10:
-        raise ValueError("UIQM requires at least one 10 × 10 block.")
+    if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[-1] != 3 or not rgb.size:
+        raise ValueError("Expected a nonempty uint8 RGB image.")
     with np.errstate(divide="raise", invalid="raise"):
         values = (float(compute_uciqe(rgb)), float(getUIQM1(rgb)))
     if not all(map(math.isfinite, values)):
